@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf Post Matchplay 2026 Vorgabenrechner</title>
+  <style>
+    /* Allgemeines Styling */
+    body {
+      font-family: Arial, sans-serif;
+      background: #04ad79;
+      color: white;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* Überschrift */
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    /* Text unter Überschrift */
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    /* Eingabefelder */
+    input {
+      width: 80px;
+      padding: 8px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+    }
+
+    /* Button */
+    button {
+      background-color: white;
+      color: #04ad79;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+
+    /* Ergebnisbox */
+    .result {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      display: inline-block;
+      padding: 20px 40px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Golf Post Matchplay 2026 Vorgabenrechner</h1>
+  <p>Gebt hier eure Vorgaben ein.<br>Die Vorgaben findet ihr in der Vorgabentabelle vom Golfplatz.</p>
+
+  <div>
+    <input type="number" id="p1" placeholder="Spieler 1">
+    <input type="number" id="p2" placeholder="Spieler 2">
+    <input type="number" id="p3" placeholder="Spieler 3">
+    <input type="number" id="p4" placeholder="Spieler 4">
+  </div>
+
+  <br>
+  <button onclick="berechnen()">Berechnen</button>
+
+  <div class="result" id="output"></div>
+
+  <script>
+    function berechnen() {
+      let v = [
+        parseFloat(document.getElementById('p1').value),
+        parseFloat(document.getElementById('p2').value),
+        parseFloat(document.getElementById('p3').value),
+        parseFloat(document.getElementById('p4').value)
+      ];
+
+      if (v.some(isNaN)) {
+        document.getElementById('output').textContent = "Bitte alle vier Vorgaben eingeben.";
+        return;
+      }
+
+      // Minimum finden
+      let min = Math.min(...v);
+
+      // Vorgaben anpassen und mit 0,75 multiplizieren, kaufmännisch runden
+      for (let i = 0; i < v.length; i++) {
+        v[i] -= min;
+        v[i] = Math.round(v[i] * 0.75);
+      }
+
+      // Ausgabe
+      document.getElementById('output').innerHTML =
+        v.map((x, i) => `Spieler ${i+1}: <b>${x}</b>`).join("<br>");
+    }
+  </script>
+
+</body>
+</html>
